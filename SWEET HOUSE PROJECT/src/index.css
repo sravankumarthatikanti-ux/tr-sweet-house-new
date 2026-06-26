@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF8EE; /* Cream */
+    color: #2C1810; /* Dark Chocolate */
+    font-family: 'Poppins', sans-serif;
+  }
+  
+  body {
+    background-color: #FFF8EE;
+    color: #2C1810;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    color: #7A0E12; /* Royal Maroon */
+  }
+}
+
+/* Premium custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8EE;
+}
+::-webkit-scrollbar-thumb {
+  background: #7A0E12;
+  border-radius: 4px;
+  border: 2px solid #FFF8EE;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4A017;
+}
+
+/* Subtle repeating gold mandala background pattern */
+.bg-mandala {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23D4A017' fill-opacity='0.025'%3E%3Cpath d='M40 0l-3 6h6l-3-6zM0 40l6-3v6l-6-3zM40 80l-3-6h6l-3 6zM80 40l-6-3v6l6-3zM11.7 11.7l4.2 4.2-2.8 2.8-4.2-4.2 2.8-2.8zM68.3 68.3l4.2 4.2-2.8 2.8-4.2-4.2 2.8-2.8zM11.7 68.3l4.2-4.2 2.8 2.8-4.2 4.2-2.8-2.8zM68.3 11.7l4.2-4.2 2.8 2.8-4.2 4.2-2.8-2.8zM40 20c-11 0-20 9-20 20s9 20 20 20 20-9 20-20-9-20-20-20zm0 36c-8.8 0-16-7.2-16-16s7.2-16 16-16 16 7.2 16 16-7.2 16-16 16zm0-28c-6.6 0-12 5.4-12 12s5.4 12 12 12 12-5.4 12-12-5.4-12-12-12zm0 20c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Gold Metallic Text Gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #F4D58D 0%, #D4A017 50%, #B8860B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Gold Metallic Background Gradient */
+.bg-gold-gradient {
+  background: linear-gradient(135deg, #F4D58D 0%, #D4A017 100%);
+}
+
+/* Maroon Luxury Gradient */
+.bg-maroon-gradient {
+  background: linear-gradient(135deg, #7A0E12 0%, #5A0A0D 100%);
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  background: rgba(255, 248, 238, 0.85); /* Cream base */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 160, 23, 0.2);
+}
+
+.glass-panel-dark {
+  background: rgba(44, 24, 16, 0.85); /* Dark chocolate base */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 160, 23, 0.25);
+}
+
+/* Premium shadows */
+.shadow-luxury {
+  box-shadow: 0 20px 40px -15px rgba(44, 24, 16, 0.08);
+}
+
+.shadow-gold-luxury {
+  box-shadow: 0 10px 30px -8px rgba(212, 160, 23, 0.18);
+}
+
+.shadow-gold-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.shadow-gold-hover:hover {
+  box-shadow: 0 15px 35px -5px rgba(212, 160, 23, 0.35);
+  transform: translateY(-4px);
+}
+
+/* Royal gold border accent */
+.royal-border {
+  position: relative;
+}
+.royal-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4A017, transparent);
+}
+
+/* Reveal on Scroll styling */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Premium Keyframes & Animations */
+
+/* Toast Slide-In Animation */
+@keyframes slide-in {
+  from {
+    transform: translateY(100%) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-slide-in {
+  animation: slide-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Slow Floating Bobbing for Gold Decor */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse Glow for Buttons */
+@keyframes pulse-gold {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 160, 23, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 15px 4px rgba(212, 160, 23, 0.6);
+  }
+}
+.animate-pulse-gold {
+  animation: pulse-gold 2.5s infinite;
+}
+
+/* Spin Slow for background Mandala */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 25s linear infinite;
+}
+
+/* Smart Search Modal Animations */
+@keyframes fadeInBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDownPanel {
+  from {
+    transform: translateY(-20px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-backdrop {
+  animation: fadeInBackdrop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-down-panel {
+  animation: slideDownPanel 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Premium Button Shine Effect */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 30%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: rotate(30deg);
+  transition: none;
+}
+.btn-shine:hover::after {
+  animation: shine-sweep 1.2s ease-in-out infinite;
+}
+
+@keyframes shine-sweep {
+  0% {
+    left: -60%;
+  }
+  100% {
+    left: 140%;
+  }
+}
+
+/* Diya Flicker Animation */
+@keyframes diyaFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    filter: drop-shadow(0 2px 4px rgba(212, 160, 23, 0.6));
+  }
+  50% {
+    transform: scale(1.1) rotate(2deg);
+    filter: drop-shadow(0 4px 10px rgba(212, 160, 23, 0.9));
+  }
+}
+.animate-diya-flame {
+  animation: diyaFlicker 1.8s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Hanging Garland Bobbing */
+@keyframes garlandBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.animate-garland-bob {
+  animation: garlandBob 4s ease-in-out infinite;
+}
+
+/* Premium Card Hover Glow */
+.luxury-card-glow {
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.luxury-card-glow:hover {
+  border-color: rgba(212, 160, 23, 0.5);
+  box-shadow: 0 15px 35px -10px rgba(212, 160, 23, 0.25), 0 0 12px 1px rgba(212, 160, 23, 0.08);
+}
+
+
